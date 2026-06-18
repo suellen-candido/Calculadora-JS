@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Croissant+One&family=Outfit:wght@100..900&display=swap" rel="stylesheet"> 
+    <title>Calculadora</title>
+</head>
+<body>
+    <div class="container">
+        <h1>⋅────.˚Calculadora୨ৎ────⋆</h1>
+        <form action="#" method="post">
+            <div class="form-group">
+                <label for="valor1">Primeiro valor:</label>
+                <div style="width: 100%;">
+                    <input type="number" id="valor1" class="InputValue" name="valor1" placeholder="Ex: 10">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="valor2">Segundo valor:</label>
+                <div style="width: 100%;">
+                    <input type="number" id="valor2" class="InputValue" name="valor2" placeholder="Ex: 5">
+                </div>
+            </div>
+
+            <div class="operacoes-label">
+                <p>Escolha a operação:</p>
+            </div>
+
+            <div class="operacoes">
+                <button type="button" onclick="calculaSoma()">+</button>
+                <button type="button" onclick="calculaSubtracao()">-</button>
+                <button type="button" onclick="calculaMultiplicacao()">×</button>
+                <button type="button" onclick="calculaDivisao()">÷</button>
+                <button type="button" onclick="calculaPorcentagem()">%</button>
+            </div>
+
+            <div class="form-group">
+                <label for="resultado">Resultado:</label>
+                <div style="width: 100%;">
+                    <div id="resultado" class="InputValue resultado-display">-</div>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        function calculaSoma() {
+            var valores = document.getElementsByClassName("InputValue");
+            var resultado = parseFloat(valores[0].value) + parseFloat(valores[1].value);
+            document.getElementById("resultado").innerHTML = isNaN(resultado) ? 'Erro' : resultado;
+        }
+
+        function calculaSubtracao() {
+            var valores = document.getElementsByClassName("InputValue");
+            var resultado = parseFloat(valores[0].value) - parseFloat(valores[1].value);
+            document.getElementById("resultado").innerHTML = isNaN(resultado) ? 'Erro' : resultado;
+        }
+
+        function calculaMultiplicacao() {
+            var valores = document.getElementsByClassName("InputValue");
+            var resultado = parseFloat(valores[0].value) * parseFloat(valores[1].value);
+            document.getElementById("resultado").innerHTML = isNaN(resultado) ? 'Erro' : resultado;
+        }
+
+        function calculaDivisao() {
+            var valores = document.getElementsByClassName("InputValue");
+            var resultado = parseFloat(valores[0].value) / parseFloat(valores[1].value);
+            document.getElementById("resultado").innerHTML = isNaN(resultado) || !isFinite(resultado) ? 'Erro' : resultado;
+        }
+
+        function calculaPorcentagem() {
+            var valores = document.getElementsByClassName("InputValue");
+            var resultado = (parseFloat(valores[0].value) * parseFloat(valores[1].value)) / 100;
+            document.getElementById("resultado").innerHTML = isNaN(resultado) ? 'Erro' : resultado;
+        }
+    </script>
+</body>
+</html>
